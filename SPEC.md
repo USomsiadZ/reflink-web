@@ -21,6 +21,7 @@ C12|Vercel build i istniejący Sites build zostają rozdzielone
 C13|katalog publikuje wyłącznie oferty, z których może realnie skorzystać użytkownik z Polski; program globalny jest dozwolony tylko gdy obejmuje Polskę
 C14|lokalną aplikację można otworzyć na telefonie w tej samej sieci LAN bez instalowania środowiska Node.js na telefonie
 C15|benefity należące do GitHub Student Developer Pack nie zajmują osobnych wierszy głównego katalogu; są widoczne po rozwinięciu `GitHub Student Pack`
+C16|publiczne repozytorium ma GitHub Pages włączone z `build_type = workflow` i wymuszonym HTTPS przed wykonaniem kroku `actions/configure-pages`
 
 §I
 
@@ -98,3 +99,4 @@ B1|2026-08-22|harness UI użył serwera Vite i mimo zaliczonych asercji próbowa
 B2|2026-08-22|sandbox zablokował nasłuch Vite `listen EPERM` na 127.0.0.1:5173|uruchomić wyłącznie zatwierdzony lokalny serwer poza sandboxem do ręcznego browser QA; test UI nadal bez portu zgodnie z V13
 B3|2026-08-22|efekt synchronizujący filtr uznał ręczny stan `openOfferId = null` za brakującą ofertę i natychmiast ponownie otwierał pierwszy wiersz|V22
 B4|2026-08-22|workflow GitHub Pages uruchomił `test:sites` w czystym runnerze przed wygenerowaniem `dist/client`, więc CI zakończyło się błędem `ENOENT`|V24
+B5|2026-08-22|nowe publiczne repozytorium nie miało jeszcze utworzonego zasobu Pages, więc `actions/configure-pages` zwróciło `Not Found` mimo poprawnego buildu i testów|C16
