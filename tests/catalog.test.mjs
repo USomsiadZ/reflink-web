@@ -17,6 +17,14 @@ test("catalog contains a broad student and referral selection", () => {
   assert.ok(referrals.length >= 30, `expected at least 30 referral programs, got ${referrals.length}`);
 });
 
+test("header keeps the top-left area empty without the reflink wordmark", () => {
+  const appSource = readFileSync(new URL("../src/App.jsx", import.meta.url), "utf8");
+
+  assert.doesNotMatch(appSource, /className="wordmark"/);
+  assert.doesNotMatch(appSource, /reflink\. — strona główna/);
+  assert.match(appSource, /className="topbar-spacer" aria-hidden="true"/);
+});
+
 test("student catalog includes the verified 2026 expansion and reactivated programs", () => {
   const ids = new Set(
     LOCAL_OFFERS.filter((offer) => offer.kind === "student").map((offer) => offer.id),

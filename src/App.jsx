@@ -552,9 +552,7 @@ export function App() {
 
       <div className="page-frame">
         <header className="topbar">
-          <a className="wordmark" href="#top" aria-label="reflink. — strona główna">
-            reflink.
-          </a>
+          <span className="topbar-spacer" aria-hidden="true" />
 
           <div
             className={`mode-switch mode-switch--${mode}`}
