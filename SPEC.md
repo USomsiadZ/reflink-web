@@ -68,6 +68,7 @@ V20|`npm run dev:mobile` uruchamia Vite na `0.0.0.0:5173` i przed startem wypisu
 V21|mobilny dokument ma viewport `width=device-width, initial-scale=1`, układ nie wymusza poziomego przewijania od 320 px, a podstawowe elementy interaktywne mają wysokość co najmniej 44 px
 V22|kliknięcie otwartej interaktywnej oferty ustawia jej akordeon jako zamknięty i stan `null` nie jest automatycznie zastępowany pierwszą widoczną ofertą
 V23|`github-student-pack` jest jedynym głównym wierszem dla rekordów `github-*`; po rozwinięciu pokazuje wszystkie 37 aktualnych benefitów, a wyszukiwanie i filtry trafiające w benefit zachowują widoczność rodzica
+V24|workflow GitHub Pages wykonuje `npm run build` przed `npm test`, ponieważ `test:sites` sprawdza wygenerowane pliki `dist/client`, `dist/server` i `dist/.openai`
 
 §T
 
@@ -88,6 +89,7 @@ T13|.|sprawdzić wszystkie opublikowane oferty pod kątem faktycznej dostępnoś
 T14|x|dodać uruchamianie przez LAN z telefonu, instrukcję, test kontraktu i browser QA 390x844|C14,V20,V21,V22,I.mobile,I.ui
 T15|x|zgrupować benefity `github-*` wewnątrz rozwijanego `GitHub Student Pack`, zachować filtry, licznik i responsywność|C15,V23,I.ui,I.local
 T16|x|dodać wyłącznie nowe oferty studenckie potwierdzone na oficjalnych polskich stronach Nike, Xiaomi, PUMA, iSpot, Cortland, BookBeat, Storytel i FlixBus oraz usunąć nieaktualne wykluczenie Nike|C13,V14,V16,V18,V19,I.local,I.seed
+T17|x|dodać publiczne repozytorium i workflow GitHub Pages zachowujący wymagany build kompatybilności Sites przed pełnym zestawem testów|C12,V24,I.ui
 
 §B
 
@@ -95,3 +97,4 @@ id|date|cause|fix
 B1|2026-08-22|harness UI użył serwera Vite i mimo zaliczonych asercji próbował otworzyć niedozwolony port WebSocket|V13
 B2|2026-08-22|sandbox zablokował nasłuch Vite `listen EPERM` na 127.0.0.1:5173|uruchomić wyłącznie zatwierdzony lokalny serwer poza sandboxem do ręcznego browser QA; test UI nadal bez portu zgodnie z V13
 B3|2026-08-22|efekt synchronizujący filtr uznał ręczny stan `openOfferId = null` za brakującą ofertę i natychmiast ponownie otwierał pierwszy wiersz|V22
+B4|2026-08-22|workflow GitHub Pages uruchomił `test:sites` w czystym runnerze przed wygenerowaniem `dist/client`, więc CI zakończyło się błędem `ENOENT`|V24
