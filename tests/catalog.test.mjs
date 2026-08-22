@@ -1,0 +1,213 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import {
+  LOCAL_OFFERS,
+  OFFER_RESEARCH_EXCLUSIONS,
+  VERIFIED_ON,
+} from "../src/data/offers.js";
+import { isOwnerReferralAvailable } from "../src/lib/offersAvailability.js";
+import { hasSupabaseConfig, loadOffers } from "../src/lib/offersRepository.js";
+
+test("catalog contains a broad student and referral selection", () => {
+  const students = LOCAL_OFFERS.filter((offer) => offer.kind === "student");
+  const referrals = LOCAL_OFFERS.filter((offer) => offer.kind === "referral");
+
+  assert.ok(students.length >= 92, `expected at least 92 student offers, got ${students.length}`);
+  assert.ok(referrals.length >= 30, `expected at least 30 referral programs, got ${referrals.length}`);
+});
+
+test("student catalog includes the verified 2026 expansion and reactivated programs", () => {
+  const ids = new Set(
+    LOCAL_OFFERS.filter((offer) => offer.kind === "student").map((offer) => offer.id),
+  );
+  const required = [
+    "figma-education",
+    "ableton-education",
+    "samsung-student",
+    "perplexity-education-pro",
+    "google-ai-student",
+    "obsidian-education",
+    "codecademy-pro-student",
+    "htb-academy-student",
+    "tryhackme-student",
+    "letsdefend-student",
+    "onshape-education",
+    "maxon-one-student",
+    "lenovo-education-poland",
+    "lot-flyla-student",
+    "transport-krakow-student",
+    "transport-poznan-student",
+    "github-sentry",
+    "github-doppler",
+    "nike-student",
+    "xiaomi-student-poland",
+    "puma-student-poland",
+    "ispot-education-student",
+    "cortland-education-student",
+    "bookbeat-student-poland",
+    "storytel-student-poland",
+    "flixbus-student-disability-poland",
+  ];
+
+  for (const id of required) {
+    assert.ok(ids.has(id), `${id} should be present after official verification`);
+  }
+});
+
+test("student catalog excludes general-free, duplicate and aggregator-only rows", () => {
+  const ids = new Set(LOCAL_OFFERS.map((offer) => offer.id));
+  const rejected = [
+    "cursor-students",
+    "aws-educate",
+    "tableau-public",
+    "github-pages",
+    "vscode-coding-packs",
+    "google-skills-students",
+    "booking-isic",
+    "douglas-isic",
+    "wolt-isic",
+    "travello-isic",
+    "polish-student-card",
+  ];
+
+  for (const id of rejected) {
+    assert.equal(ids.has(id), false, `${id} must not be published`);
+  }
+
+  assert.ok(
+    OFFER_RESEARCH_EXCLUSIONS.some((item) => item.name.includes("AWS Educate")),
+    "research exclusions must explain general-free removals",
+  );
+  assert.ok(
+    OFFER_RESEARCH_EXCLUSIONS.some((item) => item.name.includes("Booking.com")),
+    "research exclusions must explain aggregator-only removals",
+  );
+  assert.ok(
+    OFFER_RESEARCH_EXCLUSIONS.some((item) => item.name === "Legitymacja studencka"),
+    "research exclusions must explain why the student card is not an offer",
+  );
+});
+
+test("Supabase seed retires the removed student-card row", () => {
+  const seed = readFileSync(new URL("../supabase/seed.sql", import.meta.url), "utf8");
+
+  assert.match(seed, /delete from public\.offers where slug in \('polish-student-card'\)/);
+  assert.doesNotMatch(seed, /"slug": "polish-student-card"/);
+});
+
+test("student benefits avoid placeholder claims", () => {
+  const students = LOCAL_OFFERS.filter((offer) => offer.kind === "student");
+  const forbidden = /benefit według|aktualnej karty partnera|zakres opisany na aktualnej karcie/i;
+
+  for (const offer of students) {
+    assert.doesNotMatch(
+      offer.benefitText,
+      forbidden,
+      `${offer.id} needs a concrete verified benefit instead of a placeholder`,
+    );
+  }
+});
+
+test("new research additions are explicitly Poland-scoped and use first-party sources", () => {
+  const byId = new Map(LOCAL_OFFERS.map((offer) => [offer.id, offer]));
+  const expected = {
+    "nike-student": "www.nike.com/pl/",
+    "xiaomi-student-poland": "www.mi.com/pl/",
+    "puma-student-poland": "eu.puma.com/pl/",
+    "ispot-education-student": "ispot.pl/",
+    "cortland-education-student": "www.cortland.pl/",
+    "bookbeat-student-poland": "support.bookbeat.com/hc/pl/",
+    "storytel-student-poland": "support.storytel.com/hc/pl/",
+    "flixbus-student-disability-poland": "www.flixbus.pl/",
+  };
+
+  for (const [id, sourcePrefix] of Object.entries(expected)) {
+    const offer = byId.get(id);
+    assert.equal(offer.region.includes("Polska"), true, `${id} must be explicitly usable in Poland`);
+    assert.equal(offer.sourceUrl.includes(sourcePrefix), true, `${id} needs its first-party Polish source`);
+  }
+});
+
+test("student category and free filters have real matching records", () => {
+  const students = LOCAL_OFFERS.filter((offer) => offer.kind === "student");
+  const security = students.filter((offer) => offer.category === "Cyberbezpieczeństwo");
+  const free = students.filter((offer) => offer.isFree);
+
+  assert.equal(security.length, 5, "Cyberbezpieczeństwo should expose five verified offers");
+  assert.ok(free.length >= 45, `expected at least 45 free offers, got ${free.length}`);
+  assert.ok(
+    security.some((offer) => offer.isFree),
+    "combined category and free filters should retain at least one security offer",
+  );
+});
+
+test("catalog identifiers and official sources are valid", () => {
+  const ids = LOCAL_OFFERS.map((offer) => offer.id);
+  assert.equal(new Set(ids).size, ids.length, "offer ids must be unique");
+
+  for (const offer of LOCAL_OFFERS) {
+    assert.match(offer.sourceUrl, /^https:\/\//, `${offer.id} needs an HTTPS source`);
+    if (offer.kind === "student") {
+      assert.match(offer.destinationUrl, /^https:\/\//, `${offer.id} needs an HTTPS destination`);
+    }
+    assert.equal(offer.verifiedAt, VERIFIED_ON, `${offer.id} has a stale verification date`);
+  }
+});
+
+test("local referral rows never pretend to be configured personal links", () => {
+  const referrals = LOCAL_OFFERS.filter((offer) => offer.kind === "referral");
+
+  for (const offer of referrals) {
+    assert.equal(offer.affiliate, true, `${offer.id} must carry an affiliate disclosure`);
+    assert.equal(offer.status, "unavailable", `${offer.id} must ship as unavailable`);
+    assert.equal(offer.configured, false, `${offer.id} must ship unconfigured`);
+    assert.equal(offer.destinationUrl, "", `${offer.id} must not ship an outbound URL`);
+    assert.equal(offer.destinationType, null, `${offer.id} must not ship a destination type`);
+    assert.ok(offer.ownerBenefitText, `${offer.id} needs an owner benefit description`);
+    assert.ok(offer.setupInstructions, `${offer.id} needs setup instructions`);
+    assert.equal(
+      isOwnerReferralAvailable(offer, VERIFIED_ON),
+      false,
+      `${offer.id} must not become available without an owner link`,
+    );
+  }
+});
+
+test("owner referral validation requires the complete personalized link contract", () => {
+  const base = {
+    kind: "referral",
+    affiliate: true,
+    configured: true,
+    destinationType: "personalized_referral",
+    status: "active",
+    destinationUrl: "https://partner.example/ref/owner-123",
+    sourceUrl: "https://partner.example/program",
+    ownerBenefitText: "10 zł dla właściciela po zatwierdzeniu transakcji",
+    validUntil: "2026-09-30",
+  };
+
+  assert.equal(isOwnerReferralAvailable(base, VERIFIED_ON), true);
+  assert.equal(isOwnerReferralAvailable({ ...base, configured: false }, VERIFIED_ON), false);
+  assert.equal(isOwnerReferralAvailable({ ...base, destinationUrl: base.sourceUrl }, VERIFIED_ON), false);
+  assert.equal(isOwnerReferralAvailable({ ...base, ownerBenefitText: "" }, VERIFIED_ON), false);
+  assert.equal(isOwnerReferralAvailable({ ...base, validUntil: "2026-08-21" }, VERIFIED_ON), false);
+});
+
+test("time-limited offers are current at the research snapshot", () => {
+  for (const offer of LOCAL_OFFERS.filter((item) => item.validUntil)) {
+    assert.ok(
+      offer.validUntil >= VERIFIED_ON,
+      `${offer.id} expired before the ${VERIFIED_ON} research snapshot`,
+    );
+  }
+});
+
+test("repository works locally without Supabase variables", async () => {
+  assert.equal(hasSupabaseConfig, false);
+
+  const result = await loadOffers();
+  assert.equal(result.source, "local");
+  assert.equal(result.warning, null);
+  assert.equal(result.offers.length, LOCAL_OFFERS.length);
+});
