@@ -13,7 +13,7 @@ test("catalog contains a broad student and referral selection", () => {
   const students = LOCAL_OFFERS.filter((offer) => offer.kind === "student");
   const referrals = LOCAL_OFFERS.filter((offer) => offer.kind === "referral");
 
-  assert.ok(students.length >= 107, `expected at least 107 student offers, got ${students.length}`);
+  assert.ok(students.length >= 100, `expected at least 100 student offers, got ${students.length}`);
   assert.ok(referrals.length >= 30, `expected at least 30 referral programs, got ${referrals.length}`);
 });
 
@@ -36,8 +36,6 @@ test("student catalog includes the verified 2026 expansion and reactivated progr
     "maxon-one-student",
     "lenovo-education-poland",
     "lot-flyla-student",
-    "transport-krakow-student",
-    "transport-poznan-student",
     "github-sentry",
     "github-doppler",
     "nike-student",
@@ -84,6 +82,13 @@ test("student catalog excludes general-free, duplicate and aggregator-only rows"
     "wolt-isic",
     "travello-isic",
     "polish-student-card",
+    "transport-gzm-student",
+    "transport-krakow-student",
+    "transport-poznan-student",
+    "msn-warsaw-student",
+    "teatr-wielki-student",
+    "cinema-city-student",
+    "stacja-muzeum-student",
   ];
 
   for (const id of rejected) {
@@ -104,11 +109,44 @@ test("student catalog excludes general-free, duplicate and aggregator-only rows"
   );
 });
 
-test("Supabase seed retires the removed student-card row", () => {
+test("Supabase seed retires removed and local-only rows", () => {
   const seed = readFileSync(new URL("../supabase/seed.sql", import.meta.url), "utf8");
 
-  assert.match(seed, /delete from public\.offers where slug in \('polish-student-card'\)/);
-  assert.doesNotMatch(seed, /"slug": "polish-student-card"/);
+  const retired = [
+    "polish-student-card",
+    "transport-gzm-student",
+    "transport-krakow-student",
+    "transport-poznan-student",
+    "msn-warsaw-student",
+    "teatr-wielki-student",
+    "cinema-city-student",
+    "stacja-muzeum-student",
+  ];
+
+  for (const id of retired) {
+    assert.match(seed, new RegExp(`delete from public\\.offers where slug in \\([^;]*'${id}'`, "s"));
+    assert.doesNotMatch(seed, new RegExp(`"slug": "${id}"`));
+  }
+});
+
+test("catalog excludes local venue tickets and municipal transit", () => {
+  const localOnly = new Set([
+    "transport-gzm-student",
+    "transport-krakow-student",
+    "transport-poznan-student",
+    "msn-warsaw-student",
+    "teatr-wielki-student",
+    "cinema-city-student",
+    "stacja-muzeum-student",
+  ]);
+
+  assert.equal(
+    LOCAL_OFFERS.some((offer) => localOnly.has(offer.id)),
+    false,
+    "local physical-visit offers must stay out of the public catalog",
+  );
+  assert.ok(LOCAL_OFFERS.some((offer) => offer.id === "rail-student-51"));
+  assert.ok(LOCAL_OFFERS.some((offer) => offer.id === "flixbus-student-beans-poland"));
 });
 
 test("student benefits avoid placeholder claims", () => {

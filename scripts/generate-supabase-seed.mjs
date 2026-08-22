@@ -6,7 +6,16 @@ import { LOCAL_OFFERS } from "../src/data/offers.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.join(root, "supabase", "seed.sql");
-const retiredSlugs = ["polish-student-card"];
+const retiredSlugs = [
+  "polish-student-card",
+  "transport-gzm-student",
+  "transport-krakow-student",
+  "transport-poznan-student",
+  "msn-warsaw-student",
+  "teatr-wielki-student",
+  "cinema-city-student",
+  "stacja-muzeum-student",
+];
 
 const rows = LOCAL_OFFERS.map((offer) => ({
   slug: offer.id,

@@ -19,6 +19,7 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Referral links must always carry a plain-language affiliate disclosure.
 - The catalog now contains source-backed promotions verified on 2026-08-22. Never add a price, percentage, deadline, or eligibility claim without an official source and a fresh `last_verified_at` date.
 - Offers listed on the Polish Student Beans or UNiDAYS storefront may be included when they are highly likely to work in Poland, but only with `conditional` status, a visible `Do weryfikacji` marker, a recheck warning, and wording that does not present the aggregator as a first-party brand confirmation.
+- Keep the student catalog focused on digital products, online services, brand purchases, and nationwide or international travel. Do not publish local cinema, museum, theatre, venue, or municipal-transit tickets that require a physical local visit.
 - Local data in `src/data/offers.js` is the offline fallback and seed source. Supabase Cloud is read-only from the browser through its publishable key and RLS; never expose a service-role key.
 - Referral records ship only with official program pages. A user-owned URL may be marked `personalized_referral` only after it is supplied and its account-specific terms are checked. Keep the visible `Materiał reklamowy` disclosure and `rel="sponsored"` behavior.
 - Vercel uses `npm run build:vercel` and `dist-vercel`; keep the separate Sites build and protected files intact.

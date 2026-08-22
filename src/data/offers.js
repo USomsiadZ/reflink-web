@@ -1235,6 +1235,13 @@ const EXCLUDED_PUBLIC_IDS = new Set([
   "douglas-isic",
   "wolt-isic",
   "travello-isic",
+  "transport-gzm-student",
+  "transport-krakow-student",
+  "transport-poznan-student",
+  "msn-warsaw-student",
+  "teatr-wielki-student",
+  "cinema-city-student",
+  "stacja-muzeum-student",
 ]);
 
 function normalizePublicOffer(offer) {
@@ -1296,6 +1303,10 @@ export const OFFER_RESEARCH_EXCLUSIONS = [
   {
     name: "Booking.com, Douglas, Wolt i Travello przez ISIC",
     reason: "Znaleziono wyłącznie wpisy agregatora; bez aktualnego oficjalnego potwierdzenia firmy nie są publikowane jako osobne oferty.",
+  },
+  {
+    name: "Lokalne bilety i komunikacja miejska",
+    reason: "Katalog skupia się na produktach cyfrowych, zakupach marek i podróżach ponadlokalnych; nie publikuje biletów do kin, muzeów, teatrów ani komunikacji miejskiej wymagających lokalnej obecności.",
   },
   {
     name: "DigitalOcean $200 w GitHub Student Pack",

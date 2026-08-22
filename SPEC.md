@@ -23,6 +23,7 @@ C14|lokalną aplikację można otworzyć na telefonie w tej samej sieci LAN bez 
 C15|benefity należące do GitHub Student Developer Pack nie zajmują osobnych wierszy głównego katalogu; są widoczne po rozwinięciu `GitHub Student Pack`
 C16|publiczne repozytorium ma GitHub Pages włączone z `build_type = workflow` i wymuszonym HTTPS przed wykonaniem kroku `actions/configure-pages`
 C17|oferta widoczna w polskiej wersji uznanego programu weryfikacji studenckiej może zostać opublikowana jako `conditional`, jeżeli najpewniej działa w Polsce, ale nie ma jeszcze bezpośredniego potwierdzenia firmy
+C18|katalog skupia się na produktach cyfrowych, usługach online, zakupach produktów marek oraz podróżach ogólnopolskich lub międzynarodowych; nie publikuje lokalnych biletów do kin, muzeów, teatrów ani miejskiego transportu
 
 §I
 
@@ -41,7 +42,7 @@ R2|2026-08-22|Google One oficjalnie udostępnia polskim studentom 12 miesięcy G
 R3|2026-08-22|GitHub Student Developer Pack pozostaje źródłem wielu osobnych, aktualnych benefitów; każdy benefit ma osobny rekord tylko gdy karta GitHub podaje konkretną korzyść
 R4|2026-08-22|AWS Educate, Tableau Public i VS Code Coding Packs są dostępne szerzej niż dla studentów; nie są zniżką studencką
 R5|2026-08-22|wpis agregatora ISIC, Student Beans albo UNiDAYS nie wystarcza do osobnej karty marki bez oficjalnego potwierdzenia firmy
-R6|2026-08-22|oficjalne programy dostępne polskiemu studentowi obejmują też Obsidian, Codecademy, HTB Academy, TryHackMe, LetsDefend, Onshape, Maxon, Lenovo, TIDAL, LOT Flyla i lokalny transport Krakowa oraz Poznania
+R6|2026-08-22|oficjalne programy dostępne polskiemu studentowi obejmują też Obsidian, Codecademy, HTB Academy, TryHackMe, LetsDefend, Onshape, Maxon, Lenovo, TIDAL i LOT Flyla; lokalny transport został później wyłączony przez C18
 R7|2026-08-22|dodatkowe oficjalne źródła potwierdziły dla Polski Nike 10%, Xiaomi do 15%, PUMA Student, iSpot 6%, Cortland 6%, BookBeat Basic 9,99 zł, Storytel Student oraz FlixBus 78% dla kwalifikujących się studentów z niepełnosprawnością
 R8|2026-08-22|MediaMarkt ma kolejną edycję oferty dla uczniów i studentów od 24.08.2026, a kampania Komputronik + Uniperks opisana w znalezionym materiale kończyła się w marcu 2026; żadnej z nich nie opublikowano jako aktywnej 22.08.2026
 R9|2026-08-22|oficjalne polskie strony HUAWEI, OnePlus, CORSAIR, Acer, ASUS i HP potwierdzają aktualne programy studenckie albo edukacyjne dostępne dla użytkownika z Polski
@@ -74,6 +75,7 @@ V22|kliknięcie otwartej interaktywnej oferty ustawia jej akordeon jako zamknię
 V23|`github-student-pack` jest jedynym głównym wierszem dla rekordów `github-*`; po rozwinięciu pokazuje wszystkie 37 aktualnych benefitów, a wyszukiwanie i filtry trafiające w benefit zachowują widoczność rodzica
 V24|workflow GitHub Pages wykonuje `npm run build` przed `npm test`, ponieważ `test:sites` sprawdza wygenerowane pliki `dist/client`, `dist/server` i `dist/.openai`
 V25|warunkowa oferta studencka ma `status = conditional`, `verification_result = conditional`, polską stronę programu weryfikacyjnego, widoczne oznaczenie `Do weryfikacji`, komunikat o ponownym sprawdzeniu warunków oraz CTA `Sprawdź dostępność`; UI nie nazywa jej źródła oficjalnym źródłem marki
+V26|test katalogu odrzuca oferty wymagające fizycznej wizyty w lokalnym kinie, muzeum, teatrze albo korzystania z lokalnej komunikacji miejskiej; ogólnopolska kolej i krajowe lub międzynarodowe przejazdy pozostają dozwolone
 
 §T
 
@@ -96,6 +98,7 @@ T15|x|zgrupować benefity `github-*` wewnątrz rozwijanego `GitHub Student Pack`
 T16|x|dodać wyłącznie nowe oferty studenckie potwierdzone na oficjalnych polskich stronach Nike, Xiaomi, PUMA, iSpot, Cortland, BookBeat, Storytel i FlixBus oraz usunąć nieaktualne wykluczenie Nike|C13,V14,V16,V18,V19,I.local,I.seed
 T17|x|dodać publiczne repozytorium i workflow GitHub Pages zachowujący wymagany build kompatybilności Sites przed pełnym zestawem testów|C12,V24,I.ui
 T18|x|rozszerzyć katalog o potwierdzone polskie programy HUAWEI, OnePlus, CORSAIR, Acer, ASUS i HP oraz dziewięć jawnie warunkowych ofert z polskiego Student Beans|C13,C17,R9,R10,V16,V19,V25,I.local,I.ui,I.seed
+T19|x|wycofać Transport GZM, komunikację Krakowa i Poznania, MSN, Teatr Wielki, Cinema City i Stację Muzeum oraz zablokować powrót lokalnych biletów|C18,V26,I.local,I.seed
 
 §B
 
