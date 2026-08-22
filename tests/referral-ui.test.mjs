@@ -102,6 +102,43 @@ test("active owner referral renders exact sponsored link and disclosure", () => 
   assert.doesNotMatch(html, /href="https:\/\/partner\.example\/program"/);
 });
 
+test("conditional Polish student offer is labelled and asks for a recheck", () => {
+  const destinationUrl = "https://www.studentbeans.com/student-discount/pl/example";
+  const html = renderToStaticMarkup(
+    createElement(OfferRow, {
+      offer: {
+        id: "conditional-student",
+        kind: "student",
+        name: "Oferta warunkowa",
+        category: "Zakupy",
+        benefitLabel: "-10%",
+        iconKey: "shopping",
+        iconTone: "default",
+        title: "Oferta najpewniej dostępna w Polsce",
+        description: "Opis testowy",
+        durationText: "zgodnie z bieżącą edycją",
+        conditionsText: "weryfikacja na koncie",
+        benefitText: "10% na kwalifikujące się produkty",
+        region: "Polska przez Student Beans",
+        sourceUrl: destinationUrl,
+        destinationUrl,
+        destinationType: "program_page",
+        status: "conditional",
+        verificationResult: "conditional",
+        verifiedAt: "2026-08-22",
+      },
+      isOpen: true,
+      onToggle: () => {},
+    }),
+  );
+
+  assert.match(html, /Do weryfikacji/);
+  assert.match(html, /Najpewniej działa w Polsce/);
+  assert.match(html, /Sprawdź dostępność/);
+  assert.doesNotMatch(html, /Otwórz oficjalną ofertę/);
+  assert.doesNotMatch(html, />Oficjalne źródło</);
+});
+
 test("closed accordion remains closed while visible offers stay unchanged", () => {
   const visibleOffers = [{ id: "first" }, { id: "second" }];
 

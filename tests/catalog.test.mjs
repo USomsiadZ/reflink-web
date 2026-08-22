@@ -13,7 +13,7 @@ test("catalog contains a broad student and referral selection", () => {
   const students = LOCAL_OFFERS.filter((offer) => offer.kind === "student");
   const referrals = LOCAL_OFFERS.filter((offer) => offer.kind === "referral");
 
-  assert.ok(students.length >= 92, `expected at least 92 student offers, got ${students.length}`);
+  assert.ok(students.length >= 107, `expected at least 107 student offers, got ${students.length}`);
   assert.ok(referrals.length >= 30, `expected at least 30 referral programs, got ${referrals.length}`);
 });
 
@@ -48,6 +48,21 @@ test("student catalog includes the verified 2026 expansion and reactivated progr
     "bookbeat-student-poland",
     "storytel-student-poland",
     "flixbus-student-disability-poland",
+    "huawei-student-poland",
+    "oneplus-education-poland",
+    "corsair-student-poland",
+    "acer-education-poland",
+    "asus-education-poland",
+    "hp-student-store-poland",
+    "flixbus-student-beans-poland",
+    "douglas-student-beans-poland",
+    "huel-student-beans-poland",
+    "vans-student-beans-poland",
+    "mondly-student-beans-poland",
+    "regatta-student-beans-poland",
+    "adidas-student-beans-poland",
+    "logitech-student-beans-poland",
+    "squarespace-student-beans-poland",
   ];
 
   for (const id of required) {
@@ -120,12 +135,36 @@ test("new research additions are explicitly Poland-scoped and use first-party so
     "bookbeat-student-poland": "support.bookbeat.com/hc/pl/",
     "storytel-student-poland": "support.storytel.com/hc/pl/",
     "flixbus-student-disability-poland": "www.flixbus.pl/",
+    "huawei-student-poland": "consumer.huawei.com/pl/",
+    "oneplus-education-poland": "www.oneplus.com/pl/",
+    "corsair-student-poland": "www.corsair.com/pl/",
+    "acer-education-poland": "store.acer.com/pl-pl/",
+    "asus-education-poland": "www.asus.com/pl/",
+    "hp-student-store-poland": "www.hp.com/pl-pl/",
   };
 
   for (const [id, sourcePrefix] of Object.entries(expected)) {
     const offer = byId.get(id);
     assert.equal(offer.region.includes("Polska"), true, `${id} must be explicitly usable in Poland`);
     assert.equal(offer.sourceUrl.includes(sourcePrefix), true, `${id} needs its first-party Polish source`);
+  }
+});
+
+test("likely Polish aggregator offers stay visibly conditional", () => {
+  const conditional = LOCAL_OFFERS.filter(
+    (offer) => offer.kind === "student" && offer.verificationResult === "conditional",
+  );
+
+  assert.equal(conditional.length, 9);
+  for (const offer of conditional) {
+    assert.equal(offer.status, "conditional", `${offer.id} must not be published as active`);
+    assert.equal(offer.region.includes("Polska"), true, `${offer.id} must be Poland-scoped`);
+    assert.equal(
+      new URL(offer.sourceUrl).hostname,
+      "www.studentbeans.com",
+      `${offer.id} must use the Polish verification-program page`,
+    );
+    assert.equal(offer.destinationType, "program_page");
   }
 });
 

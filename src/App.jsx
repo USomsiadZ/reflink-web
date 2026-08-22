@@ -72,7 +72,7 @@ const MODES = {
 const STATUS = {
   active: { label: "Aktywna", className: "active" },
   unavailable: { label: "Niedostępne", className: "unavailable" },
-  conditional: { label: "Warunkowa", className: "conditional" },
+  conditional: { label: "Do weryfikacji", className: "conditional" },
 };
 
 const ICONS = {
@@ -216,6 +216,9 @@ function pluralizeBenefits(count) {
 }
 
 function getCtaLabel(offer) {
+  if (offer.kind === "student" && offer.verificationResult === "conditional") {
+    return "Sprawdź dostępność";
+  }
   if (offer.kind === "student") return "Otwórz oficjalną ofertę";
   return "Skorzystaj z polecenia";
 }
@@ -293,6 +296,8 @@ function GitHubPackBenefits({ benefits }) {
 
 export function OfferRow({ offer, isOpen, onToggle }) {
   const referralAvailable = isOwnerReferralAvailable(offer);
+  const isConditionalStudent =
+    offer.kind === "student" && offer.verificationResult === "conditional";
   const isInteractive = offer.kind === "student" || referralAvailable;
   const panelId = `details-${offer.id}`;
   const rel = referralAvailable
@@ -343,6 +348,7 @@ export function OfferRow({ offer, isOpen, onToggle }) {
           ) : offer.isFeatured ? (
             <span className="badge">Polecane</span>
           ) : null}
+          {isConditionalStudent ? <StatusPill status="conditional" /> : null}
           {offer.kind === "referral" ? <StatusPill status={offer.status} /> : null}
         </span>
 
@@ -361,6 +367,17 @@ export function OfferRow({ offer, isOpen, onToggle }) {
               </p>
               <h2>{offer.title}</h2>
               <p className="details-description">{offer.description}</p>
+
+              {isConditionalStudent ? (
+                <p className="verification-note">
+                  <Info size={18} aria-hidden="true" />
+                  <span>
+                    <strong>Najpewniej działa w Polsce.</strong> Oferta jest widoczna w polskim
+                    programie weryfikacyjnym, ale firma nie potwierdziła jej bezpośrednio na
+                    własnej polskiej stronie. Sprawdź dostępność i warunki na swoim koncie.
+                  </span>
+                </p>
+              ) : null}
 
               {referralAvailable ? (
                 <p className="affiliate-note">
@@ -389,7 +406,7 @@ export function OfferRow({ offer, isOpen, onToggle }) {
                   {getCtaLabel(offer)}
                   <ArrowSquareOut size={19} weight="bold" aria-hidden="true" />
                 </a>
-                {offer.kind === "student" ? (
+                {offer.kind === "student" && !isConditionalStudent ? (
                   <a
                     className="source-action"
                     href={offer.sourceUrl}
@@ -522,7 +539,7 @@ export function App() {
       ? "Supabase Cloud"
       : catalog.source === "loading"
         ? "Ładowanie katalogu"
-        : "Zweryfikowany zestaw lokalny";
+        : "Sprawdzony zestaw dla Polski";
 
   return (
     <main className={`app-shell app-shell--${mode}`}>
@@ -566,7 +583,7 @@ export function App() {
           <div className="trust-note">
             <ShieldCheck size={19} aria-hidden="true" />
             <span>
-              Oficjalne źródła
+              Źródła sprawdzone
               <small>Zweryfikowano {formatDate(VERIFIED_ON)}</small>
             </span>
           </div>

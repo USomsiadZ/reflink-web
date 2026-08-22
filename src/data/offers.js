@@ -1244,8 +1244,8 @@ function normalizePublicOffer(offer) {
       configured: false,
       ownerBenefitText: "",
       publicPromotionAllowed: "yes",
-      verificationResult: "confirmed",
-      rejectionReason: null,
+      verificationResult: offer.verificationResult ?? "confirmed",
+      rejectionReason: offer.rejectionReason ?? null,
     };
   }
 

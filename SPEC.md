@@ -22,6 +22,7 @@ C13|katalog publikuje wyłącznie oferty, z których może realnie skorzystać u
 C14|lokalną aplikację można otworzyć na telefonie w tej samej sieci LAN bez instalowania środowiska Node.js na telefonie
 C15|benefity należące do GitHub Student Developer Pack nie zajmują osobnych wierszy głównego katalogu; są widoczne po rozwinięciu `GitHub Student Pack`
 C16|publiczne repozytorium ma GitHub Pages włączone z `build_type = workflow` i wymuszonym HTTPS przed wykonaniem kroku `actions/configure-pages`
+C17|oferta widoczna w polskiej wersji uznanego programu weryfikacji studenckiej może zostać opublikowana jako `conditional`, jeżeli najpewniej działa w Polsce, ale nie ma jeszcze bezpośredniego potwierdzenia firmy
 
 §I
 
@@ -43,6 +44,8 @@ R5|2026-08-22|wpis agregatora ISIC, Student Beans albo UNiDAYS nie wystarcza do 
 R6|2026-08-22|oficjalne programy dostępne polskiemu studentowi obejmują też Obsidian, Codecademy, HTB Academy, TryHackMe, LetsDefend, Onshape, Maxon, Lenovo, TIDAL, LOT Flyla i lokalny transport Krakowa oraz Poznania
 R7|2026-08-22|dodatkowe oficjalne źródła potwierdziły dla Polski Nike 10%, Xiaomi do 15%, PUMA Student, iSpot 6%, Cortland 6%, BookBeat Basic 9,99 zł, Storytel Student oraz FlixBus 78% dla kwalifikujących się studentów z niepełnosprawnością
 R8|2026-08-22|MediaMarkt ma kolejną edycję oferty dla uczniów i studentów od 24.08.2026, a kampania Komputronik + Uniperks opisana w znalezionym materiale kończyła się w marcu 2026; żadnej z nich nie opublikowano jako aktywnej 22.08.2026
+R9|2026-08-22|oficjalne polskie strony HUAWEI, OnePlus, CORSAIR, Acer, ASUS i HP potwierdzają aktualne programy studenckie albo edukacyjne dostępne dla użytkownika z Polski
+R10|2026-08-22|polski katalog Student Beans publikuje aktualne strony FlixBus, Douglas, Huel, Vans, Mondly, Regatta, adidas, Logitech i Squarespace; są mocnymi kandydatami dla Polski, lecz bez bezpośredniego źródła firmy pozostają `conditional`
 
 §V
 
@@ -61,15 +64,16 @@ V12|test UI potwierdza: aktywny reflink jest klikalny, prowadzi do dokładnego U
 V13|test UI renderuje komponent przez jednorazowy build SSR bez uruchamiania serwera deweloperskiego, portu HTTP ani WebSocket
 V14|rekord studencki jest publikowany tylko po potwierdzeniu korzyści i kwalifikacji w oficjalnym źródle firmy, programu albo urzędu
 V15|ogólnodostępny darmowy produkt nie jest publikowany jako zniżka studencka; dodatkowy benefit studencki musi być opisany osobno
-V16|wpis agregatora jest tylko tropem; osobna karta marki wymaga oficjalnego źródła tej marki albo organizatora programu
+V16|wpis agregatora nie wystarcza do potwierdzonej karty marki; może uzasadniać wyłącznie kartę `conditional` zgodną z V25
 V17|duplikat tego samego programu lub benefit zawarty już w nadrzędnym rekordzie nie tworzy nowej karty bez odrębnej korzyści dla użytkownika
 V18|brak publicznej ceny => `cena po weryfikacji`; korzyść zależna od produktu => `zniżka zależna od produktu`; nie wolno zgadywać wartości
-V19|oferta studencka ma oficjalne potwierdzenie dostępności dla osoby mieszkającej albo studiującej w Polsce; brak Polski na liście krajów, blokada polskiego konta/adresu/płatności albo niejasna dostępność => rekord nie jest publikowany jako `active`
+V19|oferta `active` ma oficjalne potwierdzenie dostępności dla osoby mieszkającej albo studiującej w Polsce; brak Polski na liście krajów, blokada polskiego konta/adresu/płatności albo niejasna dostępność => rekord nie jest publikowany jako `active`
 V20|`npm run dev:mobile` uruchamia Vite na `0.0.0.0:5173` i przed startem wypisuje co najmniej jeden adres `http://<IPv4-LAN>:5173`, gdy komputer ma aktywny interfejs IPv4 LAN
 V21|mobilny dokument ma viewport `width=device-width, initial-scale=1`, układ nie wymusza poziomego przewijania od 320 px, a podstawowe elementy interaktywne mają wysokość co najmniej 44 px
 V22|kliknięcie otwartej interaktywnej oferty ustawia jej akordeon jako zamknięty i stan `null` nie jest automatycznie zastępowany pierwszą widoczną ofertą
 V23|`github-student-pack` jest jedynym głównym wierszem dla rekordów `github-*`; po rozwinięciu pokazuje wszystkie 37 aktualnych benefitów, a wyszukiwanie i filtry trafiające w benefit zachowują widoczność rodzica
 V24|workflow GitHub Pages wykonuje `npm run build` przed `npm test`, ponieważ `test:sites` sprawdza wygenerowane pliki `dist/client`, `dist/server` i `dist/.openai`
+V25|warunkowa oferta studencka ma `status = conditional`, `verification_result = conditional`, polską stronę programu weryfikacyjnego, widoczne oznaczenie `Do weryfikacji`, komunikat o ponownym sprawdzeniu warunków oraz CTA `Sprawdź dostępność`; UI nie nazywa jej źródła oficjalnym źródłem marki
 
 §T
 
@@ -91,6 +95,7 @@ T14|x|dodać uruchamianie przez LAN z telefonu, instrukcję, test kontraktu i br
 T15|x|zgrupować benefity `github-*` wewnątrz rozwijanego `GitHub Student Pack`, zachować filtry, licznik i responsywność|C15,V23,I.ui,I.local
 T16|x|dodać wyłącznie nowe oferty studenckie potwierdzone na oficjalnych polskich stronach Nike, Xiaomi, PUMA, iSpot, Cortland, BookBeat, Storytel i FlixBus oraz usunąć nieaktualne wykluczenie Nike|C13,V14,V16,V18,V19,I.local,I.seed
 T17|x|dodać publiczne repozytorium i workflow GitHub Pages zachowujący wymagany build kompatybilności Sites przed pełnym zestawem testów|C12,V24,I.ui
+T18|x|rozszerzyć katalog o potwierdzone polskie programy HUAWEI, OnePlus, CORSAIR, Acer, ASUS i HP oraz dziewięć jawnie warunkowych ofert z polskiego Student Beans|C13,C17,R9,R10,V16,V19,V25,I.local,I.ui,I.seed
 
 §B
 
