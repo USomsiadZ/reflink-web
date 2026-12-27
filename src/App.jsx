@@ -545,7 +545,7 @@ export function App() {
     <main className={`app-shell app-shell--${mode}`}>
       <img
         className="ambient-haze"
-        src="/assets/quiet-editorial-haze.png"
+        src={`${import.meta.env.BASE_URL}assets/quiet-editorial-haze.png`}
         alt=""
         aria-hidden="true"
       />

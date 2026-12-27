@@ -111,3 +111,4 @@ B2|2026-08-22|sandbox zablokował nasłuch Vite `listen EPERM` na 127.0.0.1:5173
 B3|2026-08-22|efekt synchronizujący filtr uznał ręczny stan `openOfferId = null` za brakującą ofertę i natychmiast ponownie otwierał pierwszy wiersz|V22
 B4|2026-08-22|workflow GitHub Pages uruchomił `test:sites` w czystym runnerze przed wygenerowaniem `dist/client`, więc CI zakończyło się błędem `ENOENT`|V24
 B5|2026-08-22|nowe publiczne repozytorium nie miało jeszcze utworzonego zasobu Pages, więc `actions/configure-pages` zwróciło `Not Found` mimo poprawnego buildu i testów|C16
+B6|2026-12-27|tło strony używało ścieżki `/assets/…` od katalogu głównego domeny, więc pod `/reflink-web/` na GitHub Pages obraz się nie wczytywał i Safari pokazywało znak zapytania|ścieżka z `import.meta.env.BASE_URL` + test katalogu

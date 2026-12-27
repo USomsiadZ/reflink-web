@@ -26,6 +26,13 @@ test("header keeps the top-left area empty without the reflink wordmark", () => 
   assert.match(appSource, /className="topbar-spacer" aria-hidden="true"/);
 });
 
+test("app images respect the deployment base path", () => {
+  const appSource = readFileSync(new URL("../src/App.jsx", import.meta.url), "utf8");
+
+  assert.doesNotMatch(appSource, /src="\/assets\//, "root paths break under /reflink-web/ on GitHub Pages");
+  assert.match(appSource, /import\.meta\.env\.BASE_URL\}assets\/quiet-editorial-haze\.png/);
+});
+
 test("student catalog includes the verified 2026 expansion and reactivated programs", () => {
   const ids = new Set(
     LOCAL_OFFERS.filter((offer) => offer.kind === "student").map((offer) => offer.id),
