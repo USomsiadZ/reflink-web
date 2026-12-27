@@ -40,9 +40,7 @@ Dziennik zmian GitHub: https://github.com/github-education-resources/Student-Dev
 
 ## Niepotwierdzone ponownie
 
-- Apple Music: źródła podają 14,49 zł albo 14,99 zł; brak bieżącej strony Apple w wynikach.
-- Lenovo: oficjalne strony potwierdzają program w innych krajach; brak polskiej strony w wynikach.
-- CORSAIR: [strona dla Europy](https://www.corsair.com/ww/en/s/sheerid) podaje 15% na „uczestniczących rynkach” z weryfikacją SheerID, ale nie wymienia Polski.
+- CORSAIR: [strona dla Europy](https://www.corsair.com/ww/en/s/sheerid) podaje 15% na „uczestniczących rynkach” z weryfikacją SheerID, ale nie wymienia Polski. Polska strona marki odrzuca automatyczne pobranie, więc jej treści nie sprawdzono.
 - Programy partnerskie poza mBankiem: nie były sprawdzane, nadal są oznaczone jako niedostępne.
 - Cursor: serwisy zewnętrzne podają, że darmowy rok zamknięto 25.06.2026; oferta pozostaje wykluczona.
 
@@ -53,3 +51,8 @@ Dziennik zmian GitHub: https://github.com/github-education-resources/Student-Dev
 - Certyfikaty Microsoft: [ceny akademickie](https://learn.microsoft.com/en-us/credentials/certifications/student-discounts) obejmują większość krajów poza Indiami i Chinami.
 - Lufthansa: [strona taryf studenckich](https://www.lufthansa.com/xx/pl/local-page/student-fares) potwierdza program dla wybranych krajów wylotu. Nie udało się potwierdzić, czy jest wśród nich Polska, i karta o tym ostrzega.
 - Mondly: [polska strona Student Beans](https://www.studentbeans.com/student-discount/pl/mondly) podaje 70% na dostęp dożywotni i 60% na plan roczny.
+
+## Trzecia runda, bezpośrednie otwarcie stron, 27.12.2026
+
+- Apple Music: [polska strona Apple](https://www.apple.com/pl/apple-music/) podaje plan studencki za 14,49 zł miesięcznie, pierwszy miesiąc gratis dla nowych subskrypcji, Apple TV w pakiecie i okres do czterech lat.
+- Lenovo: wycofane z katalogu. Strona `student-discounts` działa m.in. w [Niemczech](https://www.lenovo.com/de/de/student-discounts/) i [Irlandii](https://www.lenovo.com/ie/en/student-discounts/), a jej polski adres zwraca błąd 404. [Mapa polskiej witryny](https://www.lenovo.com/sitemap-auto/065-intsitemap-pl-pl.xml) nie zawiera żadnej strony dla studentów.

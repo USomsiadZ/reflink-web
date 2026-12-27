@@ -19,6 +19,7 @@ const retiredSlugs = [
   "github-pomodone",
   "flixbus-student-beans-poland",
   "alior-polecenie-2026",
+  "lenovo-education-poland",
 ];
 
 const rows = LOCAL_OFFERS.map((offer) => ({

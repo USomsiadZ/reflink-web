@@ -50,7 +50,6 @@ test("student catalog includes the verified 2026 expansion and reactivated progr
     "letsdefend-student",
     "onshape-education",
     "maxon-one-student",
-    "lenovo-education-poland",
     "lot-flyla-student",
     "github-sentry",
     "github-doppler",
@@ -151,6 +150,7 @@ test("Supabase seed retires removed and local-only rows", () => {
     "github-pomodone",
     "flixbus-student-beans-poland",
     "alior-polecenie-2026",
+    "lenovo-education-poland",
   ];
 
   for (const id of retired) {

@@ -1241,14 +1241,13 @@ const EXCLUDED_PUBLIC_IDS = new Set([
   "github-pomodone",
   "flixbus-student-beans-poland",
   "alior-polecenie-2026",
+  "lenovo-education-poland",
 ]);
 
 // Rows that could not be re-confirmed on VERIFIED_ON keep their last real check date.
 export const PREVIOUS_VERIFIED_ON = "2026-08-22";
 
 const NOT_REVERIFIED_STUDENT_IDS = new Set([
-  "apple-music-student",
-  "lenovo-education-poland",
   "corsair-student-poland",
 ]);
 
@@ -1359,5 +1358,9 @@ export const OFFER_RESEARCH_EXCLUSIONS = [
   {
     name: "Alior Bank — polecenie",
     reason: "Opisana edycja zakończyła się 30 września 2026 r.; nowej nie potwierdzono na stronie banku.",
+  },
+  {
+    name: "Lenovo Education Polska",
+    reason: "Polska witryna Lenovo nie ma strony ze zniżkami dla studentów; program działa m.in. w Niemczech i Irlandii.",
   },
 ];

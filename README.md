@@ -20,7 +20,7 @@
 
 | | |
 | --- | --- |
-| **104 oferty studenckie** | 48 z nich nic nie kosztuje |
+| **103 oferty studenckie** | 48 z nich nic nie kosztuje |
 | **39 benefitów GitHub Student Pack** | zebranych w jednym rozwijanym wierszu |
 | **Wyszukiwarka i filtry** | po nazwie, kategorii i cenie 0 zł |
 | **Data weryfikacji przy każdej ofercie** | oferty z terminem znikają same po jego upływie |
@@ -33,7 +33,7 @@ Projekt jest utrzymywany. W tej aktualizacji:
 - **Dodane:** Microsoft 365 Personal −50%, Bulk, EMP, Kinguin oraz Boot.dev, Tower i Requestly w GitHub Student Pack.
 - **Zmienione:** 1Password daje 2 lata zamiast roku, SOLIDWORKS Design Standard jest darmowy, a Ryanair z kartą ESN daje 15% bez bagażu.
 - **Kończy się:** rok Google AI Plus za 0 zł trzeba aktywować do 31.12.2026.
-- **Usunięte:** Miro Education, PomoDone i wygasły kod FlixBus.
+- **Usunięte:** Miro Education, PomoDone, wygasły kod FlixBus i Lenovo, które nie ma w Polsce strony dla studentów.
 
 Pełna lista ze źródłami: [aktualizacja 27.12.2026](docs/research-offers-2026-12-27.md) i [pierwsze badanie 22.08.2026](docs/research-offers-2026-08-22.md).
 
