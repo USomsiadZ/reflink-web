@@ -1,6 +1,6 @@
 import { ADDITIONAL_OFFERS } from "./verifiedCatalogAdditions.js";
 
-export const VERIFIED_ON = "2026-08-22";
+export const VERIFIED_ON = "2026-12-27";
 
 const RAW_OFFERS = [
   {
@@ -16,9 +16,8 @@ const RAW_OFFERS = [
     title: "Plan Plus bez opłat dla studentów i nauczycieli akademickich",
     description:
       "Pełny plan Plus dla jednoosobowego workspace’u: rozbudowane strony, historia wersji i większe limity plików.",
-    durationText: "przez okres spełniania warunków programu",
-    conditionsText:
-      "uczelnia wyższa uznana przez WHED i weryfikacja uczelnianym adresem e-mail; dokument tożsamości nie zastępuje adresu",
+    durationText: "odnawiane co rok po ponownej weryfikacji uczelnianym adresem",
+    conditionsText: "akredytowana uczelnia wyższa i uczelniany e-mail ustawiony jako główny adres konta; legitymacja nie zastępuje adresu",
     benefitText: "plan Plus za 0 zł",
     region: "Globalnie",
     sourceUrl: "https://www.notion.com/help/notion-for-education",
@@ -66,8 +65,7 @@ const RAW_OFFERS = [
     iconKey: "github-copilot",
     iconTone: "github",
     title: "Copilot bez opłat w ramach zweryfikowanego konta studenckiego",
-    description:
-      "Asystent programowania GitHub dostępny dla kwalifikujących się studentów przez GitHub Education.",
+    description: "Asystent programowania GitHub dla zweryfikowanych studentów. Plan ma limit kredytów AI i automatyczny wybór modelu. Zapisy wstrzymane wiosną 2026 r. GitHub otwiera ponownie etapami.",
     durationText: "podczas aktywnego statusu w GitHub Education",
     conditionsText: "zaakceptowane zgłoszenie do GitHub Education i konto osobiste GitHub",
     benefitText: "plan Copilot Student za 0 zł",
@@ -120,7 +118,7 @@ const RAW_OFFERS = [
     description:
       "Dostęp do IntelliJ IDEA, PyCharm, WebStorm i innych narzędzi z pakietu. Licencja jest przeznaczona wyłącznie do nauki i projektów niekomercyjnych.",
     durationText: "licencja roczna, odnawialna do ukończenia nauki",
-    conditionsText: "coroczna weryfikacja statusu studenta; użytek edukacyjny i niekomercyjny",
+    conditionsText: "studia trwające dłużej niż rok i coroczna weryfikacja; użytek edukacyjny i niekomercyjny",
     benefitText: "pakiet edukacyjny za 0 zł",
     region: "Globalnie",
     sourceUrl: "https://www.jetbrains.com/community/education/#students",
@@ -145,7 +143,7 @@ const RAW_OFFERS = [
     description:
       "Nielimitowane pliki i narzędzia współpracy do projektów edukacyjnych w Figmie i FigJamie.",
     durationText: "podczas ważnego, okresowo ponawianego statusu edukacyjnego",
-    conditionsText: "konto Figma, aktualny student lub edukator i weryfikacja szkoły wyższej, średniej albo bootcampu",
+    conditionsText: "student lub wykładowca uczelni wyższej, uczelniany adres e-mail i weryfikacja SheerID",
     benefitText: "plan Professional za 0 zł",
     region: "Wybrane regiony, w tym Polska",
     sourceUrl: "https://help.figma.com/hc/en-us/articles/360041061214-verify-your-education-status",
@@ -291,8 +289,7 @@ const RAW_OFFERS = [
     iconKey: "unity",
     iconTone: "unity",
     title: "Narzędzia Unity dla studentów tworzących gry i projekty 3D",
-    description:
-      "Pakiet obejmuje edytor z funkcjami planu Pro, edukacyjną licencję Odin Inspector oraz wybrane zasoby Synty.",
+    description: "Bezpłatny plan Unity dla osób uczących się. Do weryfikacji nie trzeba uczelnianego adresu e-mail.",
     durationText: "12 miesięcy, z możliwością ponownej weryfikacji",
     conditionsText: "w UE minimum 16 lat i potwierdzenie aktualnej nauki przez SheerID",
     benefitText: "pakiet studencki za 0 zł",
@@ -318,7 +315,7 @@ const RAW_OFFERS = [
     title: "Pakiet Creative Cloud w polskiej cenie edukacyjnej",
     description:
       "Photoshop, Illustrator, Premiere Pro, After Effects i pozostałe aplikacje Creative Cloud dla uczniów i studentów.",
-    durationText: "19,99 EUR/mies. przez pierwszy rok; później 36,16 EUR/mies.",
+    durationText: "19,99 EUR/mies. z VAT przez pierwszy rok; potem wyższa cena podana przy zakupie",
     conditionsText: "weryfikacja uprawnień edukacyjnych; roczne zobowiązanie rozliczane co miesiąc",
     benefitText: "75% zniżki w pierwszym roku",
     region: "Polska",
@@ -340,8 +337,7 @@ const RAW_OFFERS = [
     iconKey: "ableton",
     iconTone: "ableton",
     title: "Połowa ceny nowej licencji Ableton Live",
-    description:
-      "Zniżka edukacyjna na nową licencję Live Intro, Standard lub Suite. Licencja pozostaje ważna po zakończeniu nauki.",
+    description: "Zniżka edukacyjna na nową licencję Live Intro, Standard lub Suite. Zakup Live 12 od 10.11.2026 do premiery Live 13 obejmuje bezpłatne przejście na tę samą edycję Live 13.",
     durationText: "licencja bezterminowa; uprawnienia trzeba potwierdzić po zakupie",
     conditionsText: "kwalifikująca się nauka, zwykle minimum 18 lat albo zgoda/opiekun; brak zniżki EDU na upgrade",
     benefitText: "50% od ceny nowej licencji",
@@ -368,7 +364,7 @@ const RAW_OFFERS = [
       "Muzyka bez reklam, pobieranie utworów i odsłuch w dowolnej kolejności w planie dla jednej osoby.",
     durationText: "do 4 lat; coroczna ponowna weryfikacja",
     conditionsText: "minimum 18 lat, kwalifikująca się uczelnia i weryfikacja SheerID",
-    benefitText: "1 miesiąc za 0 zł dla nowych użytkowników, potem 14,49 zł/mies.",
+    benefitText: "14,49 zł/mies.; okres próbny zależy od bieżącej promocji",
     region: "Polska",
     sourceUrl: "https://www.spotify.com/pl/student/",
     destinationUrl: "https://www.spotify.com/pl/student/",
@@ -462,9 +458,9 @@ const RAW_OFFERS = [
     title: "Studencki pakiet aplikacji kreatywnych Apple",
     description:
       "Subskrypcja narzędzi dla twórców dostępna w cenie edukacyjnej wskazanej w polskim Apple Education Store.",
-    durationText: "miesięczna subskrypcja; obowiązuje bieżący cennik Apple",
+    durationText: "subskrypcja miesięczna lub roczna; obowiązuje bieżący cennik Apple",
     conditionsText: "uprawnienia do zakupu edukacyjnego w Apple Store",
-    benefitText: "9,99 zł/mies. dla studentów i nauczycieli",
+    benefitText: "9,99 zł/mies. albo 99 zł/rok dla studentów i nauczycieli",
     region: "Polska",
     sourceUrl: "https://www.apple.com/pl-edu/store",
     destinationUrl: "https://www.apple.com/pl-edu/store",
@@ -677,18 +673,18 @@ const RAW_OFFERS = [
     kind: "student",
     name: "Appwrite Education",
     category: "Backend i bazy",
-    benefitLabel: "FREE",
+    benefitLabel: "6 MIES. FREE",
     isFree: true,
     iconKey: "database",
     iconTone: "appwrite",
     title: "Dwa projekty Appwrite z limitami odpowiadającymi planowi Pro",
     description:
       "Plan edukacyjny Appwrite do budowania backendu i hostingu aplikacji webowych, mobilnych oraz AI.",
-    durationText: "podczas aktywnego członkostwa w GitHub Student Developer Pack",
+    durationText: "6 miesięcy od aktywacji",
     conditionsText: "aktywne uprawnienia GitHub Student Developer Pack",
-    benefitText: "2 projekty z limitami Appwrite Pro o wartości 40 USD miesięcznie",
+    benefitText: "2 projekty z limitami Appwrite Pro za 0 zł przez 6 miesięcy",
     region: "Globalnie",
-    sourceUrl: "https://education.github.com/pack",
+    sourceUrl: "https://github.com/github-education-resources/Student-Developer-Pack-Current-Partners-FAQ/blob/main/SDP-changelog.md",
     destinationUrl: "https://education.github.com/pack",
     destinationType: "official_offer",
     status: "active",
@@ -1146,25 +1142,24 @@ const RAW_OFFERS = [
     kind: "referral",
     name: "mBank PolecamBank",
     category: "Banki",
-    benefitLabel: "150–300 zł",
+    benefitLabel: "PREMIA WARUNKOWA",
     isFeatured: true,
     iconKey: "bank",
     iconTone: "mbank",
     title: "Aktualna kampania poleceń kont osobistych mBanku",
-    description:
-      "Polecający może otrzymać 150 zł za standardowe konto osobiste albo 300 zł za konto Intensive. Korzyść zaproszonej osoby zależy od wybranego rachunku i spełnienia warunków.",
-    durationText: "kampania od 28 maja do 30 września 2026 r.",
+    description: "Premia polecającego i bonus zaproszonej osoby zależą od rachunku oraz warunków bieżącej edycji.",
+    durationText: "warunki od 1.12.2026 do 1.03.2027",
     conditionsText: "konto w mBanku, rejestracja w programie, własny identyfikator polecenia i wykonanie czynności z regulaminu",
-    benefitText: "150 zł lub 300 zł dla polecającego; warunkowa korzyść dla nowego klienta",
+    benefitText: "warunkowa korzyść dla nowego klienta",
     region: "Polska",
-    sourceUrl: "https://www.mbank.pl/indywidualny/programy/polecambank/",
-    destinationUrl: "https://www.mbank.pl/indywidualny/programy/polecambank/",
+    sourceUrl: "https://www.mbank.pl/indywidualny/dla-klienta/polecambank/",
+    destinationUrl: "https://www.mbank.pl/indywidualny/dla-klienta/polecambank/",
     destinationType: "account_check",
     status: "setup_required",
     affiliate: true,
     programType: "bank_referral",
     setupInstructions: "Zarejestruj się w PolecamBank, pobierz swój identyfikator i uzupełnij nim link lub instrukcję na stronie.",
-    validUntil: "2026-09-30",
+    validUntil: "2027-03-01",
     verifiedAt: VERIFIED_ON,
     tags: ["bank", "konto", "premia", "Polska"],
     sortOrder: 1170,
@@ -1242,12 +1237,41 @@ const EXCLUDED_PUBLIC_IDS = new Set([
   "teatr-wielki-student",
   "cinema-city-student",
   "stacja-muzeum-student",
+  "miro-education",
+  "github-pomodone",
+  "flixbus-student-beans-poland",
+  "alior-polecenie-2026",
 ]);
+
+// Rows that could not be re-confirmed on VERIFIED_ON keep their last real check date.
+export const PREVIOUS_VERIFIED_ON = "2026-08-22";
+
+const NOT_REVERIFIED_STUDENT_IDS = new Set([
+  "apple-music-student",
+  "youtube-student",
+  "azure-students-starter",
+  "microsoft-certification-academic",
+  "lufthansa-student-fares",
+  "lenovo-education-poland",
+  "corsair-student-poland",
+  "mondly-student-beans-poland",
+]);
+
+const REVERIFIED_REFERRAL_IDS = new Set(["mbank-polecambank-2026"]);
+
+function getVerifiedAt(offer) {
+  const isStale =
+    offer.kind === "student"
+      ? NOT_REVERIFIED_STUDENT_IDS.has(offer.id)
+      : !REVERIFIED_REFERRAL_IDS.has(offer.id);
+  return isStale ? PREVIOUS_VERIFIED_ON : offer.verifiedAt;
+}
 
 function normalizePublicOffer(offer) {
   if (offer.kind === "student") {
     return {
       ...offer,
+      verifiedAt: getVerifiedAt(offer),
       configured: false,
       ownerBenefitText: "",
       publicPromotionAllowed: "yes",
@@ -1258,6 +1282,7 @@ function normalizePublicOffer(offer) {
 
   return {
     ...offer,
+    verifiedAt: getVerifiedAt(offer),
     benefitLabel: "NIEDOSTĘPNE",
     destinationUrl: "",
     destinationType: null,
@@ -1323,5 +1348,21 @@ export const OFFER_RESEARCH_EXCLUSIONS = [
   {
     name: "ChatGPT / Codex — 100 USD dla studentów",
     reason: "Obecna promocja jest ograniczona do USA i Kanady, więc nie została pokazana jako oferta dla Polski.",
+  },
+  {
+    name: "Miro Education",
+    reason: "Centrum pomocy Miro informuje, że nie przyjmuje nowych wniosków o plan Education; obsługa potwierdza też wstrzymanie odnowień.",
+  },
+  {
+    name: "PomoDone w GitHub Student Pack",
+    reason: "Oficjalny dziennik zmian pakietu podaje, że oferta została usunięta, a firma nie obsługuje już studentów.",
+  },
+  {
+    name: "FlixBus przez Student Beans",
+    reason: "Kod i okres podróży zakończyły się 17 grudnia 2026 r.; nie znaleziono nowej edycji.",
+  },
+  {
+    name: "Alior Bank — polecenie",
+    reason: "Opisana edycja zakończyła się 30 września 2026 r.; nowej nie potwierdzono na stronie banku.",
   },
 ];

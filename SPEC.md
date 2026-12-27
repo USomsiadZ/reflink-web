@@ -47,6 +47,7 @@ R7|2026-08-22|dodatkowe oficjalne źródła potwierdziły dla Polski Nike 10%, X
 R8|2026-08-22|MediaMarkt ma kolejną edycję oferty dla uczniów i studentów od 24.08.2026, a kampania Komputronik + Uniperks opisana w znalezionym materiale kończyła się w marcu 2026; żadnej z nich nie opublikowano jako aktywnej 22.08.2026
 R9|2026-08-22|oficjalne polskie strony HUAWEI, OnePlus, CORSAIR, Acer, ASUS i HP potwierdzają aktualne programy studenckie albo edukacyjne dostępne dla użytkownika z Polski
 R10|2026-08-22|polski katalog Student Beans publikuje aktualne strony FlixBus, Douglas, Huel, Vans, Mondly, Regatta, adidas, Logitech i Squarespace; są mocnymi kandydatami dla Polski, lecz bez bezpośredniego źródła firmy pozostają `conditional`
+R11|2026-12-27|ponowna weryfikacja katalogu; zmiany, usunięcia i pozycje niepotwierdzone opisuje `docs/research-offers-2026-12-27.md`
 
 §V
 
@@ -72,10 +73,11 @@ V19|oferta `active` ma oficjalne potwierdzenie dostępności dla osoby mieszkaj�
 V20|`npm run dev:mobile` uruchamia Vite na `0.0.0.0:5173` i przed startem wypisuje co najmniej jeden adres `http://<IPv4-LAN>:5173`, gdy komputer ma aktywny interfejs IPv4 LAN
 V21|mobilny dokument ma viewport `width=device-width, initial-scale=1`, układ nie wymusza poziomego przewijania od 320 px, a podstawowe elementy interaktywne mają wysokość co najmniej 44 px
 V22|kliknięcie otwartej interaktywnej oferty ustawia jej akordeon jako zamknięty i stan `null` nie jest automatycznie zastępowany pierwszą widoczną ofertą
-V23|`github-student-pack` jest jedynym głównym wierszem dla rekordów `github-*`; po rozwinięciu pokazuje wszystkie 37 aktualnych benefitów, a wyszukiwanie i filtry trafiające w benefit zachowują widoczność rodzica
+V23|`github-student-pack` jest jedynym głównym wierszem dla rekordów `github-*`; po rozwinięciu pokazuje wszystkie 39 aktualnych benefitów, a wyszukiwanie i filtry trafiające w benefit zachowują widoczność rodzica
 V24|workflow GitHub Pages wykonuje `npm run build` przed `npm test`, ponieważ `test:sites` sprawdza wygenerowane pliki `dist/client`, `dist/server` i `dist/.openai`
 V25|warunkowa oferta studencka ma `status = conditional`, `verification_result = conditional`, polską stronę programu weryfikacyjnego, widoczne oznaczenie `Do weryfikacji`, komunikat o ponownym sprawdzeniu warunków oraz CTA `Sprawdź dostępność`; UI nie nazywa jej źródła oficjalnym źródłem marki
 V26|test katalogu odrzuca oferty wymagające fizycznej wizyty w lokalnym kinie, muzeum, teatrze albo korzystania z lokalnej komunikacji miejskiej; ogólnopolska kolej i krajowe lub międzynarodowe przejazdy pozostają dozwolone
+V27|rekord, którego nie udało się ponownie potwierdzić, zachowuje datę ostatniej rzeczywistej weryfikacji; nagłówek pokazuje datę aktualizacji katalogu
 
 §T
 
@@ -99,6 +101,7 @@ T16|x|dodać wyłącznie nowe oferty studenckie potwierdzone na oficjalnych pols
 T17|x|dodać publiczne repozytorium i workflow GitHub Pages zachowujący wymagany build kompatybilności Sites przed pełnym zestawem testów|C12,V24,I.ui
 T18|x|rozszerzyć katalog o potwierdzone polskie programy HUAWEI, OnePlus, CORSAIR, Acer, ASUS i HP oraz dziewięć jawnie warunkowych ofert z polskiego Student Beans|C13,C17,R9,R10,V16,V19,V25,I.local,I.ui,I.seed
 T19|x|wycofać Transport GZM, komunikację Krakowa i Poznania, MSN, Teatr Wielki, Cinema City i Stację Muzeum oraz zablokować powrót lokalnych biletów|C18,V26,I.local,I.seed
+T20|x|zaktualizować katalog na 2026-12-27: zmienione warunki, nowe oferty, usunięcie wygasłych, seed i testy|V14,V19,V27,R11,I.local,I.seed
 
 §B
 

@@ -15,6 +15,10 @@ const retiredSlugs = [
   "teatr-wielki-student",
   "cinema-city-student",
   "stacja-muzeum-student",
+  "miro-education",
+  "github-pomodone",
+  "flixbus-student-beans-poland",
+  "alior-polecenie-2026",
 ];
 
 const rows = LOCAL_OFFERS.map((offer) => ({

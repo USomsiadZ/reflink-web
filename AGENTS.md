@@ -17,7 +17,7 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Legitymacja studencka jest dokumentem kwalifikującym, nie ofertą; nie publikuj jej jako osobnej karty katalogu.
 - The product is a responsive single-page experience. The centered `Zniżki studenckie / Reflinki` switch changes content in place; promotion rows expand to show description, duration, conditions, benefit, and CTA.
 - Referral links must always carry a plain-language affiliate disclosure.
-- The catalog now contains source-backed promotions verified on 2026-08-22. Never add a price, percentage, deadline, or eligibility claim without an official source and a fresh `last_verified_at` date.
+- The catalog was last re-verified on 2026-12-27; rows that could not be re-confirmed keep their 2026-08-22 date in `getVerifiedAt`. Never add a price, percentage, deadline, or eligibility claim without an official source and a fresh `last_verified_at` date.
 - Offers listed on the Polish Student Beans or UNiDAYS storefront may be included when they are highly likely to work in Poland, but only with `conditional` status, a visible `Do weryfikacji` marker, a recheck warning, and wording that does not present the aggregator as a first-party brand confirmation.
 - Keep the student catalog focused on digital products, online services, brand purchases, and nationwide or international travel. Do not publish local cinema, museum, theatre, venue, or municipal-transit tickets that require a physical local visit.
 - Keep the top-left area visually empty; do not render the `reflink.` wordmark in the page header. Preserve the centered mode switch and right-aligned trust note.

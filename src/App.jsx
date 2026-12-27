@@ -582,7 +582,7 @@ export function App() {
             <ShieldCheck size={19} aria-hidden="true" />
             <span>
               Źródła sprawdzone
-              <small>Zweryfikowano {formatDate(VERIFIED_ON)}</small>
+              <small>Aktualizacja {formatDate(VERIFIED_ON)}</small>
             </span>
           </div>
         </header>

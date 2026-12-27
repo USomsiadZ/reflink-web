@@ -4,9 +4,10 @@ import { readFileSync } from "node:fs";
 import {
   LOCAL_OFFERS,
   OFFER_RESEARCH_EXCLUSIONS,
+  PREVIOUS_VERIFIED_ON,
   VERIFIED_ON,
 } from "../src/data/offers.js";
-import { isOwnerReferralAvailable } from "../src/lib/offersAvailability.js";
+import { isOfferCurrent, isOwnerReferralAvailable } from "../src/lib/offersAvailability.js";
 import { hasSupabaseConfig, loadOffers } from "../src/lib/offersRepository.js";
 
 test("catalog contains a broad student and referral selection", () => {
@@ -60,7 +61,13 @@ test("student catalog includes the verified 2026 expansion and reactivated progr
     "acer-education-poland",
     "asus-education-poland",
     "hp-student-store-poland",
-    "flixbus-student-beans-poland",
+    "github-bootdev",
+    "github-tower",
+    "github-requestly",
+    "microsoft-365-personal-student",
+    "bulk-student-poland",
+    "emp-student-beans-poland",
+    "kinguin-student-beans-poland",
     "douglas-student-beans-poland",
     "huel-student-beans-poland",
     "vans-student-beans-poland",
@@ -97,6 +104,10 @@ test("student catalog excludes general-free, duplicate and aggregator-only rows"
     "teatr-wielki-student",
     "cinema-city-student",
     "stacja-muzeum-student",
+    "miro-education",
+    "github-pomodone",
+    "flixbus-student-beans-poland",
+    "alior-polecenie-2026",
   ];
 
   for (const id of rejected) {
@@ -129,6 +140,10 @@ test("Supabase seed retires removed and local-only rows", () => {
     "teatr-wielki-student",
     "cinema-city-student",
     "stacja-muzeum-student",
+    "miro-education",
+    "github-pomodone",
+    "flixbus-student-beans-poland",
+    "alior-polecenie-2026",
   ];
 
   for (const id of retired) {
@@ -154,7 +169,7 @@ test("catalog excludes local venue tickets and municipal transit", () => {
     "local physical-visit offers must stay out of the public catalog",
   );
   assert.ok(LOCAL_OFFERS.some((offer) => offer.id === "rail-student-51"));
-  assert.ok(LOCAL_OFFERS.some((offer) => offer.id === "flixbus-student-beans-poland"));
+  assert.ok(LOCAL_OFFERS.some((offer) => offer.id === "flixbus-student-disability-poland"));
 });
 
 test("student benefits avoid placeholder claims", () => {
@@ -179,7 +194,7 @@ test("new research additions are explicitly Poland-scoped and use first-party so
     "ispot-education-student": "ispot.pl/",
     "cortland-education-student": "www.cortland.pl/",
     "bookbeat-student-poland": "support.bookbeat.com/hc/pl/",
-    "storytel-student-poland": "support.storytel.com/hc/pl/",
+    "storytel-student-poland": "www.storytel.com/pl/",
     "flixbus-student-disability-poland": "www.flixbus.pl/",
     "huawei-student-poland": "consumer.huawei.com/pl/",
     "oneplus-education-poland": "www.oneplus.com/pl/",
@@ -236,7 +251,10 @@ test("catalog identifiers and official sources are valid", () => {
     if (offer.kind === "student") {
       assert.match(offer.destinationUrl, /^https:\/\//, `${offer.id} needs an HTTPS destination`);
     }
-    assert.equal(offer.verifiedAt, VERIFIED_ON, `${offer.id} has a stale verification date`);
+    assert.ok(
+      [VERIFIED_ON, PREVIOUS_VERIFIED_ON].includes(offer.verifiedAt),
+      `${offer.id} needs the date of a real verification pass`,
+    );
   }
 });
 
@@ -269,14 +287,14 @@ test("owner referral validation requires the complete personalized link contract
     destinationUrl: "https://partner.example/ref/owner-123",
     sourceUrl: "https://partner.example/program",
     ownerBenefitText: "10 zł dla właściciela po zatwierdzeniu transakcji",
-    validUntil: "2026-09-30",
+    validUntil: "2027-03-01",
   };
 
   assert.equal(isOwnerReferralAvailable(base, VERIFIED_ON), true);
   assert.equal(isOwnerReferralAvailable({ ...base, configured: false }, VERIFIED_ON), false);
   assert.equal(isOwnerReferralAvailable({ ...base, destinationUrl: base.sourceUrl }, VERIFIED_ON), false);
   assert.equal(isOwnerReferralAvailable({ ...base, ownerBenefitText: "" }, VERIFIED_ON), false);
-  assert.equal(isOwnerReferralAvailable({ ...base, validUntil: "2026-08-21" }, VERIFIED_ON), false);
+  assert.equal(isOwnerReferralAvailable({ ...base, validUntil: "2026-12-26" }, VERIFIED_ON), false);
 });
 
 test("time-limited offers are current at the research snapshot", () => {
@@ -294,5 +312,5 @@ test("repository works locally without Supabase variables", async () => {
   const result = await loadOffers();
   assert.equal(result.source, "local");
   assert.equal(result.warning, null);
-  assert.equal(result.offers.length, LOCAL_OFFERS.length);
+  assert.equal(result.offers.length, LOCAL_OFFERS.filter((offer) => isOfferCurrent(offer)).length);
 });

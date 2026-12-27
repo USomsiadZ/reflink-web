@@ -1,21 +1,89 @@
+<div align="center">
+
+<a href="https://usomsiadz.github.io/reflink-web/"><img src="docs/assets/cover.jpg" alt="Katalog zniżek studenckich: Studiuj więcej. Płać mniej." width="100%"></a>
+
 # reflink.
 
-Minimalistyczny katalog zweryfikowanych zniżek studenckich i programów poleceń. Aplikacja działa lokalnie bez backendu, a po ustawieniu dwóch publicznych zmiennych automatycznie pobiera opublikowane oferty z Supabase Cloud.
+**Zniżki studenckie dla Polski. Każda ze źródłem, warunkami i datą weryfikacji.**
 
-Publiczna wersja: [https://usomsiadz.github.io/reflink-web/](https://usomsiadz.github.io/reflink-web/)
+[![Strona](https://img.shields.io/badge/strona-otwórz-1261E9?style=flat-square)](https://usomsiadz.github.io/reflink-web/)
+[![Wdrożenie](https://github.com/USomsiadZ/reflink-web/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/USomsiadZ/reflink-web/actions/workflows/deploy-pages.yml)
+[![Projekt utrzymywany](https://img.shields.io/badge/projekt-utrzymywany-22B978?style=flat-square)](https://github.com/USomsiadZ/reflink-web/commits/main)
+[![Aktualizacja](https://img.shields.io/badge/aktualizacja-27.12.2026-151515?style=flat-square)](docs/research-offers-2026-12-27.md)
+[![Ostatni commit](https://img.shields.io/github/last-commit/USomsiadZ/reflink-web?style=flat-square&label=ostatni%20commit&color=656565)](https://github.com/USomsiadZ/reflink-web/commits/main)
 
-## Lokalnie
+[**Otwórz katalog**](https://usomsiadz.github.io/reflink-web/) · [Co się zmieniło](#ostatnia-aktualizacja-27122026) · [Uruchom lokalnie](#uruchomienie)
 
-Wymagany jest Node.js 20 lub nowszy.
+</div>
+
+## Co jest w środku
+
+| | |
+| --- | --- |
+| **104 oferty studenckie** | 48 z nich nic nie kosztuje |
+| **39 benefitów GitHub Student Pack** | zebranych w jednym rozwijanym wierszu |
+| **Wyszukiwarka i filtry** | po nazwie, kategorii i cenie 0 zł |
+| **Data weryfikacji przy każdej ofercie** | oferty z terminem znikają same po jego upływie |
+| **Jawne oznaczenia** | niepewne oferty mają etykietę `Do weryfikacji`, a reflinki `Materiał reklamowy` |
+
+## Ostatnia aktualizacja: 27.12.2026
+
+Projekt jest utrzymywany. W tej aktualizacji:
+
+- **Dodane:** Microsoft 365 Personal −50%, Bulk, EMP, Kinguin oraz Boot.dev, Tower i Requestly w GitHub Student Pack.
+- **Zmienione:** 1Password daje 2 lata zamiast roku, SOLIDWORKS Design Standard jest darmowy, a Ryanair z kartą ESN daje 15% bez bagażu.
+- **Kończy się:** rok Google AI Plus za 0 zł trzeba aktywować do 31.12.2026.
+- **Usunięte:** Miro Education, PomoDone i wygasły kod FlixBus.
+
+Pełna lista ze źródłami: [aktualizacja 27.12.2026](docs/research-offers-2026-12-27.md) i [pierwsze badanie 22.08.2026](docs/research-offers-2026-08-22.md).
+
+## Wygląd
+
+<table>
+<tr>
+<td width="74%"><img src="docs/assets/desktop.jpg" alt="Widok na komputerze z rozwiniętą ofertą Notion Plus"></td>
+<td width="26%"><img src="docs/assets/mobile.jpg" alt="Widok na telefonie"></td>
+</tr>
+</table>
+
+Styl nazywa się **Reflink Quiet Editorial**: ciepłe tło, szeryfowy nagłówek, cienkie linie i dużo wolnego miejsca.
+
+| Rola | Kolor lub krój |
+| --- | --- |
+| Tło | ![](https://img.shields.io/badge/-F7F5F1-F7F5F1?style=flat-square) `#F7F5F1` |
+| Tekst | ![](https://img.shields.io/badge/-151515-151515?style=flat-square) `#151515` |
+| Akcja | ![](https://img.shields.io/badge/-1261E9-1261E9?style=flat-square) `#1261E9` |
+| Za darmo | ![](https://img.shields.io/badge/-22B978-22B978?style=flat-square) `#22B978` |
+| Nagłówki | DM Serif Display |
+| Interfejs | Manrope |
+
+## Uruchomienie
+
+Potrzebujesz Node.js 20 lub nowszego.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Bez pliku `.env.local` aplikacja używa `src/data/offers.js`. To celowy tryb local-first, a nie błąd konfiguracji.
+Bez pliku `.env.local` aplikacja czyta `src/data/offers.js`. To celowy tryb lokalny, a nie błąd konfiguracji.
 
-## Uruchomienie na telefonie
+| Polecenie | Co robi |
+| --- | --- |
+| `npm run dev` | uruchamia stronę lokalnie |
+| `npm run dev:mobile` | udostępnia stronę telefonowi w tej samej sieci Wi-Fi |
+| `npm run build` | buduje wersję Sites, wymaganą przed testami |
+| `npm test` | sprawdza katalog, interfejs i build Sites |
+| `npm run build:pages` | buduje wersję dla GitHub Pages |
+| `npm run build:vercel` | buduje wersję dla Vercel |
+| `npm run supabase:seed` | odtwarza `supabase/seed.sql` z lokalnych danych |
+
+**Technologie:** React 19, Vite 6, Supabase (opcjonalnie) i GitHub Pages.
+
+## Konfiguracja
+
+<details>
+<summary><strong>Telefon w sieci lokalnej</strong></summary>
 
 Komputer i telefon muszą być połączone z tą samą siecią Wi-Fi. Na komputerze uruchom:
 
@@ -27,7 +95,10 @@ Skrypt wypisze gotowy adres, na przykład `http://192.168.1.44:5173`. Otwórz go
 
 Jeżeli adres nie otwiera się, sprawdź, czy oba urządzenia są w tej samej sieci bez izolacji klientów oraz czy zapora macOS/Windows pozwala Node.js przyjmować połączenia. Nie udostępniaj tego portu bezpośrednio do publicznego Internetu.
 
-## Supabase Cloud
+</details>
+
+<details>
+<summary><strong>Supabase Cloud</strong></summary>
 
 1. Utwórz projekt na [Supabase](https://supabase.com/dashboard).
 2. W SQL Editor uruchom kolejno:
@@ -49,22 +120,10 @@ Po zmianie danych lokalnych odtwórz seed:
 npm run supabase:seed
 ```
 
-## Vercel
+</details>
 
-Projekt ma gotowy `vercel.json` i osobny build, który nie narusza istniejącego pakietu Sites:
-
-```bash
-npm run build:vercel
-```
-
-W projekcie Vercel ustaw te same dwie zmienne dla środowisk Production, Preview i Development:
-
-- `VITE_SUPABASE_URL`
-- `VITE_SUPABASE_PUBLISHABLE_KEY`
-
-Output Directory to `dist-vercel`. Rewrite SPA do `index.html` jest już skonfigurowany.
-
-## GitHub Pages
+<details>
+<summary><strong>GitHub Pages</strong></summary>
 
 Repozytorium zawiera workflow `.github/workflows/deploy-pages.yml`, który po każdym pushu do `main` buduje i publikuje aplikację na GitHub Pages:
 
@@ -83,7 +142,28 @@ Domyślnie GitHub Pages korzysta z bezpiecznego katalogu lokalnego i nie wymaga 
 
 Nie zapisuj w repozytorium `service_role`, haseł, prywatnych tokenów ani osobistych reflinków.
 
-## Jak podpiąć prawdziwy reflink
+</details>
+
+<details>
+<summary><strong>Vercel</strong></summary>
+
+Projekt ma gotowy `vercel.json` i osobny build, który nie narusza istniejącego pakietu Sites:
+
+```bash
+npm run build:vercel
+```
+
+W projekcie Vercel ustaw te same dwie zmienne dla środowisk Production, Preview i Development:
+
+- `VITE_SUPABASE_URL`
+- `VITE_SUPABASE_PUBLISHABLE_KEY`
+
+Output Directory to `dist-vercel`. Rewrite SPA do `index.html` jest już skonfigurowany.
+
+</details>
+
+<details>
+<summary><strong>Podpięcie własnego reflinka</strong></summary>
 
 Lokalny katalog nie zawiera prywatnych linków właściciela. Każdy program w zakładce `Reflinki` jest dlatego szary, nieklikalny i ma status `Niedostępne`; `source_url` służy wyłącznie administracyjnej weryfikacji. Po otrzymaniu własnego linku:
 
@@ -99,13 +179,4 @@ Dezaktywacja wymaga ustawienia `status = unavailable`, `configured = false` oraz
 
 Programy bankowe i prywatne zaproszenia bywają przypisane do konkretnego konta. Nie publikuj kodu Revolut, ChatGPT ani banku, dopóki regulamin widoczny na Twoim koncie nie pozwala na taki kanał promocji.
 
-## Weryfikacja
-
-```bash
-npm test
-npm run build
-npm run build:vercel
-npm run build:pages
-```
-
-Pełny rejestr źródeł, odrzuconych kampanii i ryzyk znajduje się w `docs/research-offers-2026-08-22.md`.
+</details>
