@@ -411,7 +411,7 @@ const RAW_OFFERS = [
     description:
       "Oglądanie bez reklam, odtwarzanie w tle i pobieranie materiałów. Oficjalna pomoc potwierdza dostępność programu w Polsce.",
     durationText: "do 4 lat; coroczna weryfikacja",
-    conditionsText: "kwalifikująca się uczelnia i weryfikacja przez SheerID",
+    conditionsText: "studia w pełnym wymiarze na uczelni zatwierdzonej przez SheerID",
     benefitText: "cena studencka widoczna po przejściu do rejestracji",
     region: "Polska",
     sourceUrl: "https://support.google.com/youtube/answer/9158808?hl=pl",
@@ -1248,13 +1248,8 @@ export const PREVIOUS_VERIFIED_ON = "2026-08-22";
 
 const NOT_REVERIFIED_STUDENT_IDS = new Set([
   "apple-music-student",
-  "youtube-student",
-  "azure-students-starter",
-  "microsoft-certification-academic",
-  "lufthansa-student-fares",
   "lenovo-education-poland",
   "corsair-student-poland",
-  "mondly-student-beans-poland",
 ]);
 
 const REVERIFIED_REFERRAL_IDS = new Set(["mbank-polecambank-2026"]);
